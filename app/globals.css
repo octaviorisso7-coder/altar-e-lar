@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+:root {
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter);
+  color: #1A1A2E;
+  background-color: #FAF8F5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair);
+  color: #1B2A4A;
+}
+
+.verse-text {
+  font-family: var(--font-cormorant);
+  font-style: italic;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .container-altar {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+           bg-altar-gold-vibrant text-altar-navy font-medium
+           rounded-xl transition-all duration-300
+           hover:bg-altar-gold-light hover:shadow-gold
+           focus:outline-none focus:ring-2 focus:ring-altar-gold focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+           bg-transparent border-2 border-altar-gold text-altar-gold font-medium
+           rounded-xl transition-all duration-300
+           hover:bg-altar-gold hover:text-altar-navy
+           focus:outline-none focus:ring-2 focus:ring-altar-gold focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2
+           text-altar-text-muted font-medium
+           rounded-lg transition-colors duration-200
+           hover:text-altar-navy hover:bg-altar-border
+           focus:outline-none focus:ring-2 focus:ring-altar-gold focus:ring-offset-2;
+  }
+
+  .card-altar {
+    @apply bg-white rounded-2xl shadow-card border border-altar-border
+           overflow-hidden transition-all duration-300
+           hover:shadow-soft hover:-translate-y-1;
+  }
+
+  .input-altar {
+    @apply w-full px-4 py-3 bg-white border border-altar-border rounded-xl
+           text-altar-text placeholder-altar-text-muted
+           focus:outline-none focus:ring-2 focus:ring-altar-gold focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .label-altar {
+    @apply block text-sm font-medium text-altar-text mb-1.5;
+  }
+
+  .link-altar {
+    @apply text-altar-gold hover:text-altar-gold-dark font-medium
+           transition-colors duration-200 underline-offset-2 hover:underline;
+  }
+}
+
+@layer base {
+  ::selection {
+    @apply bg-altar-gold/30 text-altar-navy;
+  }
+}
